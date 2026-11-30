@@ -18,7 +18,7 @@ GIT
 
 GIT
   remote: https://github.com/pulibrary/marc_cleanup.git
-  revision: a710f25c633dfa9bcb98018564ad4b0c2329dd07
+  revision: 0668cf08f350fee64745c826cc3e4b45010af349
   branch: main
   specs:
     marc_cleanup (1.0.3)
