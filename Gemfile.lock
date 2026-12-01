@@ -1,10 +1,10 @@
 GIT
   remote: https://github.com/lyrasis/archivesspace-client.git
-  revision: 6d22a53fcced32a31d8e817e4a94e5eb240e0e9f
+  revision: 21d31b1366c878c873c43d9f80658c078b8e2c5a
   specs:
-    archivesspace-client (0.6.0)
+    archivesspace-client (0.7.0)
       dry-cli (< 2.0)
-      httparty (~> 0.14)
+      httparty (~> 0.16)
       jbuilder (~> 2.12)
       json (~> 2.0)
 
