@@ -33,6 +33,13 @@ every 1.day, at: '11:30 am', roles: [:cron_prod2] do # The server is in UTC, so 
   rake " lib_jobs:send_pod_records"
 end
 
+# Enable once Alma publishes the biweekly full Open Data dump (issue #905).
+# Runs daily but only acts when a new dump has appeared since the last refresh.
+# Run on production at 7:30 am EST or 8:30 am EDT
+# every 1.day, at: '12:30 pm', roles: [:cron_prod2] do # The server is in UTC, so this is 12:30 UTC
+#   rake "lib_jobs:refresh_open_data"
+# end
+
 # Run on production at 8am EST or 9am EDT (after the records are published at 6am)
 every 1.day, at: '1:00 pm', roles: [:cron_prod2] do # The server is in UTC, so this is 13:00 UTC
   rake " lib_jobs:renew_alma_requests"

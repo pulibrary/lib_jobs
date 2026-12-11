@@ -64,6 +64,12 @@ namespace :lib_jobs do
     job.run
   end
 
+  desc "download and clean a new full Open Data dump from Alma and publish it at /open-marc-records"
+  task refresh_open_data: [:environment] do
+    job = AlmaOpenData::RefreshJob.new(since: ENV['SINCE'])
+    job.run
+  end
+
   desc "renew alma request via NCIP calls to Alma"
   task renew_alma_requests: [:environment] do
     job = AlmaRenew::RenewJob.new
