@@ -42,5 +42,25 @@ RSpec.describe WebDatabaseList::LibguidesAssetsFeed do
       expect(feed.fetch).to eq(expected)
       expect(access_token).to have_received(:fetch)
     end
+
+    context 'when Libguides does not return a list of databases' do
+      let(:access_token) { instance_double(Shared::AccessToken, fetch: 'MY_GREAT_ACCESS_TOKEN') }
+      let(:feed) { described_class.new(access_token:) }
+
+      it 'raises a FetchError for an error status' do
+        stub_libguides_az_list(status: 500, body: 'Internal Server Error')
+        expect { feed.fetch }.to raise_error(described_class::FetchError, /HTTP 500: Internal Server Error/)
+      end
+
+      it 'raises a FetchError for a JSON object instead of an array' do
+        stub_libguides_az_list(body: '{"error":"invalid_token"}')
+        expect { feed.fetch }.to raise_error(described_class::FetchError, /returned a Hash instead of a list of databases/)
+      end
+
+      it 'raises a FetchError for invalid JSON' do
+        stub_libguides_az_list(body: '<html>Service Unavailable</html>')
+        expect { feed.fetch }.to raise_error(described_class::FetchError, /invalid JSON/)
+      end
+    end
   end
 end
