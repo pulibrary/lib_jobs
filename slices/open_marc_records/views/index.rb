@@ -8,6 +8,10 @@ module OpenMarcRecords
       expose :files do
         marc_files.list
       end
+
+      expose :last_updated do
+        marc_files.last_updated
+      end
     end
   end
 end
