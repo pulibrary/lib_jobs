@@ -424,7 +424,7 @@ GEM
     process_executer (4.0.4)
       track_open_instances (~> 0.1)
     public_suffix (7.1.0)
-    puma (8.0.2)
+    puma (8.1.4)
       nio4r (~> 2.0)
     racc (1.8.1)
     rack (3.2.9)
