@@ -3,6 +3,7 @@ require 'rails_helper'
 
 RSpec.describe AlmaRenew::AlmaRenewList, type: :model, file_download: true do
   include_context 'sftp'
+
   subject(:alma_renew_list) { described_class.new }
 
   let(:sftp_entry1) { instance_double("Net::SFTP::Protocol::V01::Name", name: "abc.csv") }

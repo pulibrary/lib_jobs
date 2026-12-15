@@ -3,6 +3,7 @@ require 'rails_helper'
 
 RSpec.describe Gobi::IsbnFile, type: :model do
   include_context 'gobi_isbn'
+
   before { Gobi::Slice.boot }
   let(:isbn_file) { described_class.new(temp_file: temp_file_one) }
   it 'can be processed' do
