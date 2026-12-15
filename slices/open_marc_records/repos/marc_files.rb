@@ -6,9 +6,16 @@ module OpenMarcRecords
       include Deps['settings']
       include Dry::Monads[:maybe]
 
+      # Written by AlmaOpenData::RefreshJob when it publishes a new set
+      LAST_UPDATED_FILE = '.last_updated'
+
+      # Hidden entries (the last-updated marker, the refresh job's staging
+      # folder) are not offered for download
       def list
         @list ||= Dir.children(directory_name)
-                     .sort_by { |s| s.scan(/\d+/).first.to_i }
+                     .reject { |name| name.start_with?('.') }
+                     .select { |name| File.file?(File.join(directory_name, name)) }
+                     .sort_by { |name| name.scan(/\d+/).map(&:to_i) }
       end
 
       def get_file_path(id)
@@ -17,6 +24,12 @@ module OpenMarcRecords
         else
           None()
         end
+      end
+
+      # When the current set was published, or nil if that is unknown
+      def last_updated
+        marker = File.join(directory_name, LAST_UPDATED_FILE)
+        Time.zone.parse(File.read(marker).strip) if File.exist?(marker)
       end
 
       private
