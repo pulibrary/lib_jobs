@@ -52,6 +52,7 @@ RSpec.describe Oclc::LcCallSlips::KeywordField do
     end
     let(:keywords) { ['cantaloup*'] }
     it_behaves_like 'a match'
+
     context 'when keyword includes multiple wildcards' do
       let(:keywords) { ['*nt*loup*'] }
       it_behaves_like 'a match'

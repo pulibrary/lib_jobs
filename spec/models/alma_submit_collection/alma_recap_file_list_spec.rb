@@ -3,6 +3,7 @@ require 'rails_helper'
 
 RSpec.describe AlmaSubmitCollection::AlmaRecapFileList, type: :model do
   include_context 'sftp'
+
   subject(:alma_recap_file_list) { described_class.new }
 
   let(:alma_recap_filename) { 'incremental_recap_25908087650006421_20230420_160408[057]_new.xml.tar.gz' }

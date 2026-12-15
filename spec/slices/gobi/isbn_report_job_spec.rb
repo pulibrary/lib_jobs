@@ -3,6 +3,7 @@ require 'rails_helper'
 
 RSpec.describe Gobi::IsbnReportJob, type: :model, file_download: true do
   include_context 'sftp_gobi_isbn'
+
   before { Gobi::Slice.boot }
   let(:isbn_job) { described_class.new }
 
