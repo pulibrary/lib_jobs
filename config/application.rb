@@ -21,11 +21,6 @@ module IlsApps
     # mode. Set to `true` to always raise errors, or `false` to always warn.
     config.flipflop.raise_strategy_errors = false
 
-    def config_for(name, env: Rails.env)
-      build = super(name, env:)
-      OpenStruct.new(build)
-    end
-
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 5.2
 
