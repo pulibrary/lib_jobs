@@ -15,11 +15,7 @@ RSpec.describe User, type: :model do
   describe '.from_omniauth' do
     let(:uid) { email }
     let(:access_token) do
-      OpenStruct.new(
-        {
-          uid:
-        }
-      )
+      Struct.new(:uid).new(uid:)
     end
     let(:persisted) do
       described_class.from_omniauth(access_token)
