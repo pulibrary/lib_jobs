@@ -85,5 +85,43 @@ RSpec.describe WebDatabaseList::DatabasesFeed do
         expect { feed.run }.not_to(change(DataSet, :count))
       end
     end
+
+    context 'when Libguides does not return a list of databases' do
+      let(:libguides_assets_feed) { instance_double(WebDatabaseList::LibguidesAssetsFeed) }
+      let(:error) { WebDatabaseList::LibguidesAssetsFeed::FetchError.new('Libguides A-Z API returned a Hash instead of a list of databases') }
+
+      before do
+        allow(libguides_assets_feed).to receive(:fetch).and_raise(error)
+        allow(Honeybadger).to receive(:notify)
+      end
+
+      it 'reports the error to Honeybadger' do
+        expect { feed.run }.to raise_error(error)
+        expect(Honeybadger).to have_received(:notify).with(error)
+      end
+
+      it 'does not write a CSV file' do
+        expect { feed.run }.to raise_error(error)
+        expect(File.exist?(report_filename)).to be false
+      end
+
+      context 'when there is an earlier report' do
+        let(:earlier_report) { Pathname.new(Hanami.app.root.join('tmp/earlier_databases.csv')) }
+
+        before do
+          File.write(earlier_report, "id,name\n1,An earlier database\n")
+          File.utime(3.hours.ago.to_time, 3.hours.ago.to_time, earlier_report)
+          FactoryBot.create(:data_set, category: 'DatabasesFeed', data_file: earlier_report.to_s)
+        end
+
+        after { FileUtils.rm_f(earlier_report) }
+
+        it 'keeps serving the earlier report' do
+          expect { feed.run }.not_to(change(DataSet, :count))
+          expect(feed.read_most_recent_report).to include('An earlier database')
+          expect(Honeybadger).to have_received(:notify).with(error)
+        end
+      end
+    end
   end
 end
