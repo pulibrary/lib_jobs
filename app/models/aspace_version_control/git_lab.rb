@@ -42,7 +42,7 @@ module AspaceVersionControl
     end
 
     def update
-      repo.reset_hard
+      repo.reset(nil, hard: true)
       pull
     end
 
@@ -59,7 +59,7 @@ module AspaceVersionControl
     delegate :push, to: :repo
 
     def changes?(path:)
-      repo_status = repo.status
+      repo_status = repo.status_info
       changed = repo_status.changed.present? || repo_status.untracked.present?
       return true if changed
       Rails.logger.info("No changes present for #{path}")
@@ -85,8 +85,8 @@ module AspaceVersionControl
     private
 
     def configure_git_user(repo)
-      repo.config('user.name', 'scuaAPI')
-      repo.config('user.email', 'heberlen@princeton.edu')
+      repo.config_set('user.name', 'scuaAPI')
+      repo.config_set('user.email', 'heberlen@princeton.edu')
     end
   end
 end

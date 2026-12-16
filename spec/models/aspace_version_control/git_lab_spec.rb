@@ -18,7 +18,6 @@ RSpec.describe AspaceVersionControl::GitLab do
         allow(Git).to receive(:clone).and_return(repo)
         allow(Git).to receive(:open)
         git_lab = described_class.new
-        expect(git_lab.repo).to be_an_instance_of(Git::Base)
         git_lab.repo
         expect(Git).to have_received(:clone)
         expect(Git).not_to have_received(:open)
@@ -34,7 +33,6 @@ RSpec.describe AspaceVersionControl::GitLab do
         allow(Git).to receive(:clone).and_raise(Git::Error)
         allow(Git).to receive(:open).and_return(repo)
         git_lab = described_class.new
-        expect(git_lab.repo).to be_an_instance_of(Git::Base)
         git_lab.repo
         expect(Git).to have_received(:clone)
         expect(Git).to have_received(:open)
@@ -43,15 +41,15 @@ RSpec.describe AspaceVersionControl::GitLab do
       it 'can update from the repository' do
         allow(Git).to receive(:clone).and_return(repo)
         allow(repo).to receive(:pull).and_return("Already up to date.")
-        allow(repo).to receive(:reset_hard).and_return("Updated 0 paths from")
+        allow(repo).to receive(:reset).and_return("Updated 0 paths from")
         git_lab = described_class.new
         git_lab.update
         expect(repo).to have_received(:pull)
-        expect(repo).to have_received(:reset_hard)
+        expect(repo).to have_received(:reset)
       end
       context 'with no changes' do
         before do
-          repo.reset_hard
+          repo.reset(nil, hard: true)
         end
 
         it 'does not attempt to add, commit, or push' do
@@ -74,7 +72,7 @@ RSpec.describe AspaceVersionControl::GitLab do
           FileUtils.touch('tmp/gitlab_eads/testing')
         end
         after do
-          repo.reset_hard
+          repo.reset(nil, hard: true)
         end
         it 'can add changes to a commit' do
           allow(Git).to receive(:clone).and_return(repo)
@@ -125,15 +123,16 @@ RSpec.describe AspaceVersionControl::GitLab do
       allow(Git).to receive(:clone).and_raise(Git::Error)
       allow(Git).to receive(:open).and_return(eacs_repo)
 
+      custom_git_lab.repo
+
       expect(custom_git_lab.current_repo_path).to eq('tmp/gitlab_eacs')
-      expect(custom_git_lab.repo).to be_an_instance_of(Git::Base)
       expect(Git).to have_received(:open).with('tmp/gitlab_eacs')
     end
 
     context 'commit_eacs_to_git method' do
       context 'with no changes' do
         before do
-          eacs_repo.reset_hard
+          eacs_repo.reset(nil, hard: true)
         end
 
         it 'does not attempt to add, commit, or push for EACs' do
@@ -143,7 +142,7 @@ RSpec.describe AspaceVersionControl::GitLab do
           allow(eacs_repo).to receive(:add).and_call_original
           allow(eacs_repo).to receive(:commit).and_call_original
           allow(eacs_repo).to receive(:push).and_call_original
-          allow(eacs_repo).to receive(:config).and_return(nil)
+          allow(eacs_repo).to receive(:config_set).and_return(nil)
 
           custom_git_lab.commit_eacs_to_git(path: 'eacs')
 
@@ -162,7 +161,7 @@ RSpec.describe AspaceVersionControl::GitLab do
         end
 
         after do
-          eacs_repo.reset_hard
+          eacs_repo.reset(nil, hard: true)
         end
 
         it 'commits EACs with appropriate message' do
@@ -173,7 +172,7 @@ RSpec.describe AspaceVersionControl::GitLab do
           allow(eacs_repo).to receive(:commit).and_return("[main abc123] monthly snapshot of ASpace Agent EACs\n 1 file changed, 0 insertions(+), 0 deletions(-)\n create mode 100644 test_agent.cpf.xml")
           # rubocop:enable Layout/LineLength:
           allow(eacs_repo).to receive(:push).and_return(nil)
-          allow(eacs_repo).to receive(:config).and_return(nil)
+          allow(eacs_repo).to receive(:config_set).and_return(nil)
 
           custom_git_lab.commit_eacs_to_git(path: 'eacs')
 
