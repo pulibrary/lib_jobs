@@ -1,4 +1,7 @@
 <h1>PUL Open Dataset Download</h1>
+<% if last_updated %>
+  <p>Last updated <time datetime="<%= last_updated.to_date.iso8601 %>"><%= last_updated.strftime('%B %-d, %Y') %></time></p>
+<% end %>
 <ul>
   <% files.each_with_index do |file_name, id| %>
     <li>

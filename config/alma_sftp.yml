@@ -5,6 +5,9 @@ default: &default
   invoice_status_path: <%= ENV["ALMA_INVOICE_STATUS_OUTPUT_FTP"] || '/alma/invoice_status' %>
   invoice_status_local_path: <%= ENV["ALMA_INVOICE_STATUS_LOCAL_DIR"] || '/tmp' %>
   pod_output_path: <%= ENV["ALMA_POD_OUTPUT_DIR"] || '/alma/pod' %>
+  # Placeholders until the Alma Team sets up the biweekly full Open Data publish (issue #905)
+  open_data_output_path: <%= ENV["ALMA_OPEN_DATA_OUTPUT_DIR"] || '/alma/open_data' %>
+  open_data_file_pattern: <%= ENV["ALMA_OPEN_DATA_FILE_PATTERN"] || '\.tar\.gz$' %>
   renew_report_path: <%= ENV["ALMA_RENEW_INPUT_DIR"] || '/alma/scsb_renewals' %>
   bursar_report_path: <%= ENV["ALMA_BURSAR_INPUT_DIR"] || '/alma/bursar' %>
   alma_recap_output_path: <%= ENV["ALMA_RECAP_OUTPUT_DIR"] || '/alma/recap' %>

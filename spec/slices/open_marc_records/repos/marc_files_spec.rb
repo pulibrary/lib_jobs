@@ -7,6 +7,11 @@ RSpec.describe OpenMarcRecords::Repos::MarcFiles do
       expect(described_class.new.list).to eq ['test.tar.gz']
     end
   end
+  describe '#last_updated' do
+    it 'reads the date the current set was published' do
+      expect(described_class.new.last_updated).to eq Time.zone.parse('2026-11-27T12:30:00Z')
+    end
+  end
   describe '#get_file_path' do
     it 'gives the full path to the requested file index' do
       allow(Hanami.app).to receive(:root).and_return(Pathname.new('/my-root'))

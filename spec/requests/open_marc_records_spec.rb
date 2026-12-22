@@ -6,6 +6,10 @@ RSpec.describe 'Open Marc Records', type: :request do
     get '/open-marc-records'
     expect(response.body).to include('test.tar.gz')
   end
+  it 'displays when the dataset was last updated' do
+    get '/open-marc-records'
+    expect(response.body).to include('Last updated <time datetime="2026-11-27">November 27, 2026</time>')
+  end
   it 'downloads a file' do
     get '/open-marc-records/download/0'
     expect(response.headers['Content-Type']).to eq 'application/x-gzip'
